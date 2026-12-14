@@ -289,7 +289,6 @@ const LivingSkyState = {
   }
 
   const homeOrder = [
-    "shadow-caster",
     "space-expo",
     "hunch",
     "what-beats",
@@ -302,6 +301,7 @@ const LivingSkyState = {
     "your-life-in-numbers",
     "not_scary",
     "stick_fighter",
+    "shadow-caster",
     "standing",
     "onelightday",
     "8bit-lab",
