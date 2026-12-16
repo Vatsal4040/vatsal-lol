@@ -1,593 +1,280 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="is-ready" lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vatsal Bhavsar — Player Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vatsal Bhavsar — Interactive 3D Portfolio</title>
 <meta name="description" content="Customer Support Specialist with Frontend Development experience. Creator of VATSAL.LOL, an independent browser gaming platform.">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://vatsal.lol/portfolio/">
-<meta name="theme-color" content="#090B0E">
-<link rel="preload" href="../assets/data/vatsal-logo-font.woff2" as="font" type="font/woff2" crossorigin>
-
-<!-- Favicons (verified existing in root) -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-<!-- Open Graph / Social (verified existing site logo) -->
 <meta property="og:title" content="Vatsal Bhavsar — Player Profile">
 <meta property="og:description" content="Customer Support Specialist with Frontend Development experience. Creator of VATSAL.LOL, an independent browser gaming platform.">
 <meta property="og:url" content="https://vatsal.lol/portfolio/">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="https://vatsal.lol/assets/logo.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Vatsal Bhavsar — Player Profile">
-<meta name="twitter:description" content="Customer Support Specialist with Frontend Development experience. Creator of VATSAL.LOL, an independent browser gaming platform.">
-<meta name="twitter:image" content="https://vatsal.lol/assets/logo.png">
 
-<!-- Local 5-Font Suite Preloads (No external CDN dependencies) -->
-<link rel="preload" href="assets/Oxanium-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/PixelifySans-VariableFont_wght%20(1).woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/Syne-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/vatsal-logo-font.woff2" as="font" type="font/woff2" crossorigin>
-
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="scroll-progress" id="scrollProgress"></div>
+<!-- LAYER 0: the single fixed WebGL canvas. Everything else scrolls over it. -->
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="tip" id="tip" aria-hidden="true"></div>
 
-<!-- ===================== HERO ===================== -->
-<header class="hero" id="hero">
-  <div class="hero__frame" aria-hidden="true">
-    <span class="hero__frame-line hero__frame-line--top"></span>
-    <span class="hero__frame-corner hero__frame-corner--tl">+</span>
-    <span class="hero__frame-corner hero__frame-corner--tr">+</span>
+<!-- HUD -->
+<nav class="hud" aria-label="Sections">
+  <a href="#hero" class="hud__brand" data-go="top">VATSAL.LOL</a>
+  <div class="hud__links" id="hudLinks">
+    <i class="hud__ind" id="hudInd" aria-hidden="true"></i>
+    <a href="#hero" class="hud__link is-active" data-go="top"><em>01</em>Portal</a>
+    <a href="#journey" class="hud__link" data-go="journey"><em>02</em>Journey</a>
+    <a href="#gallery" class="hud__link" data-go="gallery"><em>03</em>Screens</a>
+    <a href="#skills" class="hud__link" data-go="skills"><em>04</em>Stack</a>
+    <a href="#reel" class="hud__link" data-go="reel"><em>05</em>Reel</a>
+    <a href="#resume" class="hud__link" data-go="resume"><em>06</em>Resume</a>
+    <a href="#contact" class="hud__link" data-go="contact"><em>07</em>Connect</a>
   </div>
-
-  <div class="hero__inner">
-    <div class="hero__meta" aria-label="Edition and profile metadata">
-      <span class="hero__datum">VATSAL.LOL</span>
-      <span class="hero__datum-sep" aria-hidden="true">/</span>
-      <span class="hero__datum">2026 EDITION</span>
-      <span class="hero__datum-sep" aria-hidden="true">/</span>
-      <span class="hero__datum">PLAYER PROFILE</span>
-    </div>
-
-    <h1 class="hero-name-typewriter">
-      <span id="typewriterTarget" class="font-oxanium">VATSAL BHAVSAR</span><span class="typewriter-cursor" aria-hidden="true"></span>
-    </h1>
-
-    <p class="hero__role">Customer Support Specialist<br>with Frontend Development Experience</p>
-    <p class="hero__sub">Creator of <span class="accent">VATSAL.LOL</span></p>
-
-    <div class="hero__stats">
-      <div class="stat">
-        <span class="stat__num" data-count="40" data-suffix="+">0</span>
-        <span class="stat__label">Games &amp; Experiences</span>
-      </div>
-      <div class="stat__divider" aria-hidden="true"></div>
-      <div class="stat">
-        <span class="stat__num" data-count="3" data-suffix="+">0</span>
-        <span class="stat__label">Years SaaS Support</span>
-      </div>
-    </div>
-
-    <div class="hero__actions">
-      <a href="#journey" class="btn btn--primary">Enter Profile</a>
-      <a href="https://drive.google.com/file/d/10FkkJVeSHA0f1fGlIvfC5U1iSQ-OmAj-/view?usp=drive_link" target="_blank" rel="noopener" class="btn btn--ghost">Download CV</a>
-    </div>
+  <div class="hud__right">
+    <span class="hud__now" id="hudNow" aria-hidden="true">01 · Portal</span>
+    <span class="hud__pct" id="hudPct" aria-hidden="true">000%</span>
+    <a class="hud__cv" href="https://drive.google.com/file/d/10FkkJVeSHA0f1fGlIvfC5U1iSQ-OmAj-/view?usp=drive_link" target="_blank" rel="noopener">CV ↗</a>
+    <button type="button" class="hud__menu" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
-
-  <a href="#journey" class="hero__scroll" aria-label="Scroll to journey">
-    <span class="hero__scroll-indicator" aria-hidden="true"></span>
-  </a>
-</header>
+</nav>
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="#hero" class="menu__link" data-go="top"><em>01</em>Portal</a>
+  <a href="#journey" class="menu__link" data-go="journey"><em>02</em>Journey</a>
+  <a href="#gallery" class="menu__link" data-go="gallery"><em>03</em>Screens</a>
+  <a href="#skills" class="menu__link" data-go="skills"><em>04</em>Stack</a>
+  <a href="#reel" class="menu__link" data-go="reel"><em>05</em>Reel</a>
+  <a href="#resume" class="menu__link" data-go="resume"><em>06</em>Resume</a>
+  <a href="#contact" class="menu__link" data-go="contact"><em>07</em>Connect</a>
+  <div class="menu__soc"><a href="https://www.instagram.com/vatsal.lol/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.youtube.com/@orbitvatsal" target="_blank" rel="noopener">YouTube ↗</a></div>
+  <a class="menu__cv" href="https://drive.google.com/file/d/10FkkJVeSHA0f1fGlIvfC5U1iSQ-OmAj-/view?usp=drive_link" target="_blank" rel="noopener">Download CV ↗</a>
+</div>
 
 <main>
 
-<!-- ===================== JOURNEY (two-column: sticky map + story panels) ===================== -->
-<section class="section section--journey" id="journey">
-
-  <!-- Sticky left column: journey map -->
-  <aside class="journey-map" aria-label="Journey milestones" id="journeyMap">
-    <div class="journey-map__head">
-      <p class="eyebrow">The Journey</p>
-      <h2 class="journey-map__title">Chronology of Craft</h2>
+  <!-- ============ 1. HERO — the PC on the desk; scroll turns its screen into a portal ============ -->
+  <section class="stage stage--hero" id="hero">
+    <div class="hero">
+      <p class="tag"><span>VATSAL.LOL</span><i>/</i><span>2026 EDITION</span><i>/</i><span>INTERACTIVE 3D</span></p>
+      <h1><span id="tw" class="f-oxanium">VATSAL BHAVSAR</span><span class="caret" aria-hidden="true"></span></h1>
+      <p class="role">Customer Support Specialist<br>with Frontend Development Experience</p>
+      <p class="sub">Creator of <b>VATSAL.LOL</b> — scroll to open the portal.</p>
+      <div class="cta pe">
+        <a class="btn btn--gold" href="#about" data-go="about">Enter portal ↓</a>
+        <a class="btn" href="https://drive.google.com/file/d/10FkkJVeSHA0f1fGlIvfC5U1iSQ-OmAj-/view?usp=drive_link" target="_blank" rel="noopener">Download CV</a>
+      </div>
     </div>
-    <nav class="jmap">
-      <div class="jmap__item" data-milestone="0" role="button" tabindex="0" aria-expanded="true" aria-controls="storyPanel0">
-        <span class="jmap__index" aria-hidden="true">01</span>
-        <span class="jmap__dot"></span>
-        <div class="jmap__meta">
-          <span class="jmap__year">2018</span>
-          <span class="jmap__label">Accounting &amp; Operations</span>
+    <div class="scrollhint" aria-hidden="true"><span></span>scroll</div>
+  </section>
+
+  <!-- ============ 2. ABOUT — the screen is a portal, camera pushes through ============ -->
+  <section class="stage stage--about" id="about">
+    <div class="pin">
+      <div class="about">
+        <p class="eyebrow">Through the screen</p>
+        <h2>I wasn’t hired as a developer.<br><em>I became one.</em></h2>
+        <p class="lede">Customer support specialist at Shopcircle Apps by day. By night, the one-person studio behind VATSAL.LOL — 40+ browser games, hand-coded in vanilla HTML, CSS and JavaScript.</p>
+        <div class="stats glass pe">
+          <div class="stat"><b data-count="40" data-suffix="+">40+</b><span>Games &amp; experiences</span></div>
+          <div class="stat"><b data-count="3" data-suffix="+">3+</b><span>Years SaaS support</span></div>
+          <div class="stat"><b data-count="5" data-suffix="">5</b><span>Years accounting &amp; ops</span></div>
+          <div class="stat"><b data-count="0" data-suffix="">0</b><span>Frameworks used</span></div>
         </div>
       </div>
-      <div class="jmap__line"></div>
-      <div class="jmap__item" data-milestone="1" role="button" tabindex="0" aria-expanded="false" aria-controls="storyPanel1">
-        <span class="jmap__index" aria-hidden="true">02</span>
-        <span class="jmap__dot"></span>
-        <div class="jmap__meta">
-          <span class="jmap__year">2023</span>
-          <span class="jmap__label">Customer Support</span>
-        </div>
-      </div>
-      <div class="jmap__line"></div>
-      <div class="jmap__item" data-milestone="2" role="button" tabindex="0" aria-expanded="false" aria-controls="storyPanel2">
-        <span class="jmap__index" aria-hidden="true">03</span>
-        <span class="jmap__dot"></span>
-        <div class="jmap__meta">
-          <span class="jmap__year">2023</span>
-          <span class="jmap__label">Shopcircle Apps</span>
-        </div>
-      </div>
-      <div class="jmap__line"></div>
-      <div class="jmap__item" data-milestone="3" role="button" tabindex="0" aria-expanded="false" aria-controls="storyPanel3">
-        <span class="jmap__index" aria-hidden="true">04</span>
-        <span class="jmap__dot"></span>
-        <div class="jmap__meta">
-          <span class="jmap__year">↳</span>
-          <span class="jmap__label">Technical Escalations</span>
-        </div>
-      </div>
-      <div class="jmap__line"></div>
-      <div class="jmap__item" data-milestone="4" role="button" tabindex="0" aria-expanded="false" aria-controls="storyPanel4">
-        <span class="jmap__index" aria-hidden="true">05</span>
-        <span class="jmap__dot"></span>
-        <div class="jmap__meta">
-          <span class="jmap__year">↳</span>
-          <span class="jmap__label">Frontend Development</span>
-        </div>
-      </div>
-      <div class="jmap__line"></div>
-      <div class="jmap__item" data-milestone="5" role="button" tabindex="0" aria-expanded="false" aria-controls="storyPanel5">
-        <span class="jmap__index" aria-hidden="true">06</span>
-        <span class="jmap__dot"></span>
-        <div class="jmap__meta">
-          <span class="jmap__year">↳</span>
-          <span class="jmap__label">Game Development</span>
-        </div>
-      </div>
-      <div class="jmap__line"></div>
-      <div class="jmap__item" data-milestone="6" role="button" tabindex="0" aria-expanded="false" aria-controls="storyPanel6">
-        <span class="jmap__index" aria-hidden="true">07</span>
-        <span class="jmap__dot"></span>
-        <div class="jmap__meta">
-          <span class="jmap__year">2026</span>
-          <span class="jmap__label">VATSAL.LOL</span>
-        </div>
-      </div>
-    </nav>
-  </aside>
-
-  <!-- Right column: story panels -->
-  <div class="story" id="storyPanels">
-
-    <div class="story-panel" data-milestone="0" id="storyPanel0">
-      <div class="story-panel__meta">
-        <span class="story-panel__step">Step 01 / 07</span>
-        <p class="story-panel__year">2018</p>
-      </div>
-      <h3 class="story-panel__title">I spent years<br>understanding people.</h3>
-      <p class="story-panel__text">Five years across accounting, data management, and operational support — where attention to detail and process thinking became second nature.</p>
-    </div>
-
-    <div class="story-panel" data-milestone="1" id="storyPanel1">
-      <div class="story-panel__meta">
-        <span class="story-panel__step">Step 02 / 07</span>
-        <p class="story-panel__year">2023</p>
-      </div>
-      <h3 class="story-panel__title">Then I started<br>understanding products.</h3>
-      <p class="story-panel__text">Started in customer support for Shopify merchants — chat, email, troubleshooting. First-hand exposure to how software actually fails and how people actually use it.</p>
-    </div>
-
-    <div class="story-panel" data-milestone="2" id="storyPanel2">
-      <div class="story-panel__meta">
-        <span class="story-panel__step">Step 03 / 07</span>
-        <p class="story-panel__year">2023</p>
-      </div>
-      <h3 class="story-panel__title">Shopcircle Apps.<br>Every ticket taught me.</h3>
-      <p class="story-panel__text">Three-plus years supporting merchants across time zones. Every confused user, every edge case — the unglamorous training ground for everything that came after.</p>
-    </div>
-
-    <div class="story-panel" data-milestone="3" id="storyPanel3">
-      <div class="story-panel__meta">
-        <span class="story-panel__step">Step 04 / 07</span>
-        <p class="story-panel__year">↳</p>
-      </div>
-      <h3 class="story-panel__title">Every bug report<br>taught me something.</h3>
-      <p class="story-panel__text">Wrote the escalation reports engineers actually wanted to read. Learned to think in reproduction steps, root causes, and fixes — the language of building, not just reporting.</p>
-    </div>
-
-    <div class="story-panel" data-milestone="4" id="storyPanel4">
-      <div class="story-panel__meta">
-        <span class="story-panel__step">Step 05 / 07</span>
-        <p class="story-panel__year">↳</p>
-      </div>
-      <h3 class="story-panel__title">Then I started<br>building it.</h3>
-      <p class="story-panel__text">Started fixing what I could see. HTML, CSS, JavaScript — taught through curiosity, sharpened through real escalations, shipped through repetition.</p>
-    </div>
-
-    <div class="story-panel" data-milestone="5" id="storyPanel5">
-      <div class="story-panel__meta">
-        <span class="story-panel__step">Step 06 / 07</span>
-        <p class="story-panel__year">↳</p>
-      </div>
-      <h3 class="story-panel__title">Then building<br>got playful.</h3>
-      <p class="story-panel__text">Took frontend skills somewhere fun. Built game logic, animation, and interaction systems from scratch — for curiosity first, then for real users.</p>
-    </div>
-
-    <div class="story-panel" data-milestone="6" id="storyPanel6">
-      <div class="story-panel__meta">
-        <span class="story-panel__step">Step 07 / 07</span>
-        <p class="story-panel__year">2026</p>
-      </div>
-      <h3 class="story-panel__title">VATSAL.LOL</h3>
-      <p class="story-panel__text">An independent browser gaming platform — 40+ games and counting, built one evening session at a time.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===================== SHOPCIRCLE ===================== -->
-<section class="section section--alt" id="shopcircle">
-  <div class="section__head reveal" data-reveal="up">
-    <p class="eyebrow">Shopcircle</p>
-    <h2>Shopcircle Apps</h2>
-    <p class="section__lede">Three-plus years supporting Shopify merchants across time zones — the unglamorous training ground for everything that came after.</p>
-  </div>
-  <ul class="chip-grid reveal" data-reveal="up">
-    <li class="chip">Chat Support</li>
-    <li class="chip">Email Support</li>
-    <li class="chip">Technical Escalation</li>
-    <li class="chip">Upselling</li>
-    <li class="chip">Cross-selling</li>
-    <li class="chip">Shopify Apps</li>
-  </ul>
-</section>
-
-<!-- ===================== TURNING POINT ===================== -->
-<div class="turning" id="turning-point">
-  <section class="section--turning">
-    <div class="turning__scene" id="turningScene">
-      <p class="turning__line turning__line--1" id="turningLine1">I wasn't hired as a developer.</p>
-      <p class="turning__line turning__line--2" id="turningLine2">I became one.</p>
     </div>
   </section>
-</div>
 
-<!-- ===================== SKILL TREE ===================== -->
-<section class="section" id="skill-tree">
-  <div class="section__head reveal" data-reveal="up">
-    <p class="eyebrow">Skill Tree</p>
-    <h2>The unlock path</h2>
-  </div>
-  <div class="skilltree reveal" data-reveal="up">
-    <div class="skilltree__node" data-node="1"><span class="skilltree__icon">🎧</span><span class="skilltree__label">Customer Support</span></div>
-    <div class="skilltree__link"></div>
-    <div class="skilltree__node" data-node="2"><span class="skilltree__icon">🔧</span><span class="skilltree__label">Technical Troubleshooting</span></div>
-    <div class="skilltree__link"></div>
-    <div class="skilltree__node" data-node="3"><span class="skilltree__icon">⚡</span><span class="skilltree__label">Frontend Development</span></div>
-    <div class="skilltree__link"></div>
-    <div class="skilltree__node" data-node="4"><span class="skilltree__icon">🎮</span><span class="skilltree__label">Game Development</span></div>
-    <div class="skilltree__link"></div>
-    <div class="skilltree__node skilltree__node--final" data-node="5"><span class="skilltree__icon">🚀</span><span class="skilltree__label">Product Building</span></div>
-  </div>
-</section>
-
-<!-- ===================== VATSAL.LOL ===================== -->
-<section class="section section--alt" id="vatsal-lol">
-  <div class="lol__grid">
-    <div class="lol__text reveal" data-reveal="left">
-      <p class="eyebrow">VATSAL.LOL</p>
-      <h2>Built after work.<br>Built from curiosity.<br>Built one game at a time.</h2>
-      <p class="section__lede">VATSAL.LOL is my playground for ideas, experiments, and interactive experiences.</p>
-      <p class="section__lede">Using HTML, CSS, JavaScript, and emerging Flutter projects, I explore new ways to make games feel more engaging, more human, and more memorable.</p>
-    </div>
-    <div class="lol__visual reveal" data-reveal="right" aria-hidden="true">
-      <div class="lol__orb">
-        <span class="lol__orb-ring lol__orb-ring--1"></span>
-        <span class="lol__orb-ring lol__orb-ring--2"></span>
-        <span class="lol__orb-ring lol__orb-ring--3"></span>
-        <span class="lol__orb-core">.lol</span>
+  <!-- ============ 3. JOURNEY — rotary dial ============ -->
+  <section class="stage stage--journey" id="journey">
+    <div class="pin">
+      <div class="journey">
+        <div class="dialbox">
+          <p class="eyebrow">Drag the dial through time</p>
+          <div class="dial pe" id="dial" role="slider" tabindex="0" aria-label="Journey timeline" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+            <svg viewBox="0 0 320 320" class="dial__svg" aria-hidden="true">
+              <circle cx="160" cy="160" r="146" class="dial-ring"/>
+              <circle cx="160" cy="160" r="70" class="dial-core"/>
+              <g id="dialTicks"></g>
+              <g id="dialKnob"><circle cx="160" cy="22" r="9" class="dial-knob"/></g>
+            </svg>
+            <div class="dial__center"><span id="dialStep">01 / 08</span><b id="dialYear">2018</b></div>
+          </div>
+        </div>
+        <article class="jcard glass pe" id="jCard" aria-live="polite">
+          <div class="jcard__meta"><span id="jStep">Step 01 / 08</span><b id="jYear">2018</b></div>
+          <h2 id="jTitle"></h2>
+          <p id="jText"></p>
+          <div class="jcard__nav">
+            <button type="button" class="btn btn--sm" id="jPrev">← Prev</button>
+            <button type="button" class="btn btn--sm" id="jNext">Next →</button>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===================== GAMES ===================== -->
-<section class="section" id="games">
-  <div class="section__head reveal" data-reveal="up">
-    <p class="eyebrow">Game Library</p>
-    <h2>Featured Experiences</h2>
-  </div>
-
-  <!-- Dynamic game cards injected here by renderFeaturedGames() in script.js -->
-  <div class="games-grid" id="gamesGrid"></div>
-
-  <div class="games-more reveal" data-reveal="up">
-    <p class="games-more__count">+33 More Experiences</p>
-    <a href="https://vatsal.lol" target="_blank" rel="noopener" class="btn btn--primary">View Gaming Dashboard →</a>
-  </div>
-</section>
-
-<!-- ===================== ACHIEVEMENT WALL ===================== -->
-<section class="section section--alt" id="achievements">
-  <div class="section__head reveal" data-reveal="up">
-    <p class="eyebrow">Achievement Wall</p>
-    <h2>Unlocked</h2>
-  </div>
-
-  <ul class="achievements-grid">
-    <li class="achievement reveal" data-reveal="up">
-      <div class="achievement__badge">
-        <span class="achievement__icon" aria-hidden="true">🎧</span>
+  <!-- ============ 4. GALLERY — ten live screens ============ -->
+  <section class="stage stage--gallery" id="gallery">
+    <div class="pin pin--gallery">
+      <div class="g-top">
+        <p class="eyebrow">Live screens</p>
+        <h2>Featured experiences</h2>
+        <p class="muted">Scroll to pan along the wall. Hover a screen to inspect it — click to open.</p>
       </div>
-      <div class="achievement__body">
-        <span class="achievement__unlocked">UNLOCKED</span>
-        <h3 class="achievement__title">SaaS Support Specialist</h3>
-        <p class="achievement__desc">3+ years resolving Shopify merchant issues across chat, email &amp; escalations.</p>
-      </div>
-    </li>
-    <li class="achievement reveal" data-reveal="up">
-      <div class="achievement__badge">
-        <span class="achievement__icon" aria-hidden="true">🛍️</span>
-      </div>
-      <div class="achievement__body">
-        <span class="achievement__unlocked">UNLOCKED</span>
-        <h3 class="achievement__title">Shopify Ecosystem</h3>
-        <p class="achievement__desc">Deep expertise in Shopify app support, merchant flows, and partner integrations.</p>
-      </div>
-    </li>
-    <li class="achievement reveal" data-reveal="up">
-      <div class="achievement__badge">
-        <span class="achievement__icon" aria-hidden="true">⚡</span>
-      </div>
-      <div class="achievement__body">
-        <span class="achievement__unlocked">UNLOCKED</span>
-        <h3 class="achievement__title">Frontend Builder</h3>
-        <p class="achievement__desc">Built browser-based games and interactive experiences with vanilla HTML, CSS &amp; JS.</p>
-      </div>
-    </li>
-    <li class="achievement reveal" data-reveal="up">
-      <div class="achievement__badge">
-        <span class="achievement__icon" aria-hidden="true">🎮</span>
-      </div>
-      <div class="achievement__body">
-        <span class="achievement__unlocked">UNLOCKED</span>
-        <h3 class="achievement__title">Game Creator</h3>
-        <p class="achievement__desc">Designed 40+ Games &amp; Experiences — logic, animation, and scoring from scratch.</p>
-      </div>
-    </li>
-    <li class="achievement reveal" data-reveal="up">
-      <div class="achievement__badge achievement__badge--gold">
-        <span class="achievement__icon" aria-hidden="true">🚀</span>
-      </div>
-      <div class="achievement__body">
-        <span class="achievement__unlocked">UNLOCKED</span>
-        <h3 class="achievement__title">Founder</h3>
-        <p class="achievement__desc">Created and launched VATSAL.LOL — an independent browser gaming platform.</p>
-      </div>
-    </li>
-  </ul>
-</section>
-
-<!-- ===================== INTERACTIVE RESUME ===================== -->
-<section class="section" id="resume">
-  <div class="section__head reveal" data-reveal="up">
-    <p class="eyebrow">Full Stats</p>
-    <h2>Interactive resume</h2>
-  </div>
-
-  <div class="accordion reveal" data-reveal="up">
-    <div class="accordion__item">
-      <button class="accordion__trigger" aria-expanded="true">
-        <span>Experience</span>
-        <span class="accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="accordion__panel" style="max-height:1000px">
-        <div class="accordion__panel-inner">
-          <div class="accordion__entry">
-            <h4>Customer Support Specialist — Shopcircle Apps</h4>
-            <p class="accordion__meta">Shopify Partner · April 2023 – Present</p>
-            <p>Provide chat and email support to Shopify merchants across multiple time zones. Troubleshoot application, billing, setup, and feature-related issues. Investigate bugs and prepare detailed developer escalation reports. Collaborate with engineering and product teams to improve customer experience. Assist with frontend tasks, testing, bug validation, and UI improvements.</p>
-          </div>
-          <div class="accordion__entry">
-            <h4>Creator — VATSAL.LOL</h4>
-            <p class="accordion__meta">Independent Platform · 2025 – Present</p>
-            <p>Designed and developed browser-based games using HTML, CSS, and JavaScript. Built responsive interfaces for desktop and mobile. Developed game logic, animations, scoring systems, and gameplay experiences. Manage deployment, maintenance, and continuous feature improvements.</p>
-          </div>
-          <div class="accordion__entry">
-            <h4>Accounting &amp; Data Management Roles</h4>
-            <p class="accordion__meta">Multiple Organizations · 2018 – 2023</p>
-            <p>Accounting, data management, reporting, and operational support — building the attention to detail and documentation discipline that carries into product-focused work today.</p>
-          </div>
-        </div>
+      <div class="g-bottom">
+        <div class="g-label glass"><span class="dot"></span><span id="gLabelText">Hover a screen — click to open</span></div>
+        <div class="chips pe" id="chips" role="list" aria-label="Featured games"></div>
+        <a class="btn btn--sm pe" href="https://vatsal.lol" target="_blank" rel="noopener">All 40+ games on VATSAL.LOL ↗</a>
       </div>
     </div>
+  </section>
 
-    <!-- SKILLS (Displayed by default — no accordion expansion required) -->
-    <div class="skills-dossier reveal" data-reveal="up" id="skills">
-      <div class="skills-dossier__head">
-        <span class="skills-dossier__badge">Core Capabilities</span>
-        <h3 class="skills-dossier__title">Skills</h3>
-      </div>
-      <div class="skills-grid">
-        <!-- 1. Customer Support -->
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
-              </svg>
-            </span>
-            <h4 class="skill-card__name">Customer Support</h4>
-          </div>
-          <p class="skill-card__items">Chat Support, Email Support, Customer Success, Technical Escalation, Troubleshooting, Upselling &amp; Cross-selling</p>
+  <!-- ============ 5. SKILLS — Matter.js physics ============ -->
+  <section class="stage stage--skills" id="skills">
+    <div class="pin">
+      <div class="skills">
+        <div class="skills__head">
+          <p class="eyebrow">The stack</p>
+          <h2>Pick up the stack.</h2>
+          <p class="muted">Grab a pill, throw it, stack them. Real rigid-body physics — they’re tougher than they look.</p>
         </div>
-
-        <!-- 2. Technical -->
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"/>
-                <polyline points="8 6 2 12 8 18"/>
-              </svg>
-            </span>
-            <h4 class="skill-card__name">Technical</h4>
-          </div>
-          <div class="skill-card__tech" aria-label="Core Technology Brands">
-            <span class="tech-badge" title="HTML5">
-              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#E34F26" d="M1.5 0h21l-1.9 21.2L12 24l-8.6-2.8L1.5 0zm17.4 5.3H5.1l.4 4.5h12.9l-.4 4.8-6 1.7-6-1.7-.2-2.7h-3l.5 5.7 8.7 2.4 8.7-2.4 1.2-14.6z"/></svg>
-              HTML
-            </span>
-            <span class="tech-badge" title="CSS3">
-              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#1572B6" d="M1.5 0h21l-1.9 21.2L12 24l-8.6-2.8L1.5 0zm4.5 5.3l.8 8.8 5.2 1.4 5.2-1.4.6-6.6H7.1l-.2-2.2h10.9l.4-4.5H5.6l.4 4.5z"/></svg>
-              CSS
-            </span>
-            <span class="tech-badge" title="JavaScript">
-              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect width="24" height="24" rx="2" fill="#F7DF1E"/><path fill="#000" d="M19.8 18.2c-.2-1-.9-1.8-2.9-2.6l-.5-.2c-1.4-.6-1.9-1-1.9-1.8 0-.6.5-1.1 1.1-1.1.7 0 1.2.3 1.4.9l.9-.6c-.4-.7-1.2-1.2-2.3-1.2-1.4 0-2.3.9-2.3 2.1 0 1.4.8 2 2.3 2.6l.5.2c1.2.5 1.7.9 1.7 1.7 0 .8-.7 1.2-1.5 1.2-1 0-1.6-.5-1.9-1.3l-1 .6c.5 1 1.4 1.6 2.9 1.6 1.7 0 2.7-.9 2.7-2.3v-.1zm-8.1.3c0 .9-.5 1.3-1.2 1.3-.7 0-1.1-.4-1.4-1l-.9.6c.5.9 1.2 1.5 2.3 1.5 1.4 0 2.3-.8 2.3-2.3V11.8H11.7v6.7z"/></svg>
-              JavaScript
-            </span>
-          </div>
-          <p class="skill-card__items">HTML, CSS, JavaScript, Frontend Development, QA Testing, Bug Reproduction, Technical Documentation</p>
+        <div class="skills__bar pe">
+          <div class="legend" id="legend" role="group" aria-label="Filter skills by category"></div>
+          <p class="skillinfo" id="skillInfo" aria-live="polite"><b>Tap a pill</b> for the story behind it.</p>
+          <button type="button" class="btn btn--sm" id="drop">↻ Drop again</button>
         </div>
-
-        <!-- 3. SaaS & Product -->
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"/>
-                <line x1="8" y1="21" x2="16" y2="21"/>
-                <line x1="12" y1="17" x2="12" y2="21"/>
-              </svg>
-            </span>
-            <h4 class="skill-card__name">SaaS &amp; Product</h4>
-          </div>
-          <div class="skill-card__tech" aria-label="Ecosystem Platform">
-            <span class="tech-badge" title="Shopify">
-              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="#95BF47" d="M19.8 6.4c-.1-.3-.3-.4-.5-.4h-.8c-.1-.7-.3-1.6-.7-2.3C16.8 2 15.3 1.4 14 1.6c-.6.1-1.1.4-1.5.8-.8.8-1.2 2-1.4 3.5h-.7c-.3 0-.6.1-.7.4L7.5 13c-.1.3 0 .6.2.8l9.6 4.7c.3.1.6 0 .8-.2l4.8-10.4c.1-.5 0-.8-.1-1.1-.9-.3-2.1-.4-3-.4zm-5.6-3.3c.7-.1 1.6.3 2.1 1.2.3.5.5 1.2.6 1.7h-4.3c.2-1.3.6-2.4 1.6-2.9z"/></svg>
-              Shopify Ecosystem
-            </span>
-          </div>
-          <p class="skill-card__items">Shopify Ecosystem, App Support, Product Feedback, User Experience Thinking, Workflow Analysis</p>
-        </div>
-
-        <!-- 4. Soft Skills -->
-        <div class="skill-card">
-          <div class="skill-card__header">
-            <span class="skill-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </span>
-            <h4 class="skill-card__name">Soft Skills</h4>
-          </div>
-          <p class="skill-card__items">Communication, Problem Solving, Adaptability, Attention to Detail, Team Collaboration, Remote Work</p>
-        </div>
+        <div class="arena pe" id="arena" aria-label="Skill pills physics playground"></div>
+        <ul class="sr-only" aria-label="Skills">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Canvas</li><li>Three.js / WebGL</li><li>Game logic</li><li>Shopify ecosystem</li>
+          <li>Technical escalation</li><li>QA &amp; bug reproduction</li><li>Root cause analysis</li><li>Chat &amp; email support</li>
+          <li>Troubleshooting</li><li>UI / UX polish</li><li>Technical documentation</li><li>Customer success</li><li>Remote work</li><li>Problem solving</li>
+        </ul>
       </div>
     </div>
+  </section>
 
-    <div class="accordion__item">
-      <button class="accordion__trigger" aria-expanded="false">
-        <span>Education</span>
-        <span class="accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="accordion__panel">
-        <div class="accordion__panel-inner">
-          <div class="accordion__entry">
-            <h4>Bachelor of Information Technology</h4>
-            <p class="accordion__meta">Vadodara Institute of Engineering · Completed First Year</p>
-          </div>
-          <div class="accordion__entry">
-            <h4>HSC</h4>
-            <p class="accordion__meta">Swami Narayan Gurukul, Valsad</p>
-          </div>
-          <div class="accordion__entry">
-            <h4>SSC</h4>
-            <p class="accordion__meta">Swami Narayan Gurukul, Valsad</p>
-          </div>
-        </div>
+  <!-- ============ 6. RESUME ============ -->
+  <!-- ============ 5. SHOWREEL ============ -->
+  <section class="stage stage--reel" id="reel">
+    <div class="wrap reel">
+      <p class="eyebrow">Showreel · ORBIT Studio</p>
+      <h2>Made to be watched.</h2>
+      <p class="lede"><b>ORBIT</b> is my personal studio — where I make videos and <b>WebGPU + Three.js games</b> for VATSAL.LOL. Below: the agentic circuit behind it, then the Shorts. Tap a card to play.</p>
+      <div class="circuit pe" aria-label="ORBIT agentic circuit: idea, research, script, visuals, render, publish, with a feedback loop and a branch into a VATSAL.LOL game">
+        <canvas id="circuit"></canvas>
+        <p class="circuit__cap">ORBIT agentic circuit — one idea passes through a chain of agents and comes out as a video <em>and</em> a playable game. Every publish feeds back into the next idea.</p>
+      </div>
+      <div class="reel__grid pe" id="reelGrid"></div>
+      <div class="reel__soc pe">
+        <a class="soc" href="https://www.instagram.com/vatsal.lol/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icIG"/></svg><span><b>Instagram</b><i>@vatsal.lol</i></span><em>↗</em></a>
+        <a class="soc" href="https://www.youtube.com/@orbitvatsal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icYT"/></svg><span><b>YouTube</b><i>@orbitvatsal</i></span><em>↗</em></a>
       </div>
     </div>
+  </section>
 
-    <div class="accordion__item">
-      <button class="accordion__trigger" aria-expanded="false">
-        <span>Certifications</span>
-        <span class="accordion__icon" aria-hidden="true"></span>
-      </button>
-      <div class="accordion__panel">
-        <div class="accordion__panel-inner">
-          <div class="accordion__entry"><p>Basic Computer Language — IANT</p></div>
-          <div class="accordion__entry"><p>C &amp; C++</p></div>
-          <div class="accordion__entry"><p>HTML</p></div>
-          <div class="accordion__entry"><p>Tally</p></div>
+  <section class="stage stage--resume" id="resume">
+    <div class="wrap">
+      <div class="r-head">
+        <div><p class="eyebrow">Full stats &amp; achievements</p><h2>Interactive resume</h2></div>
+        <a class="btn btn--gold pe" href="https://drive.google.com/file/d/10FkkJVeSHA0f1fGlIvfC5U1iSQ-OmAj-/view?usp=drive_link" target="_blank" rel="noopener">Download CV</a>
+      </div>
+
+      <ul class="badges">
+        <li class="badge glass"><span aria-hidden="true">🎧</span><div><i>Unlocked</i><b>SaaS Support Specialist</b><p>3+ years resolving Shopify merchant issues across chat, email &amp; escalations.</p></div></li>
+        <li class="badge glass"><span aria-hidden="true">🛍️</span><div><i>Unlocked</i><b>Shopify Ecosystem</b><p>App support, merchant flows, and partner integrations.</p></div></li>
+        <li class="badge glass"><span aria-hidden="true">⚡</span><div><i>Unlocked</i><b>Frontend Builder</b><p>Browser games and interactive experiences in vanilla HTML, CSS &amp; JS.</p></div></li>
+        <li class="badge glass"><span aria-hidden="true">🎮</span><div><i>Unlocked</i><b>Game Creator</b><p>40+ games &amp; experiences — logic, animation and scoring from scratch.</p></div></li>
+        <li class="badge badge--gold glass"><span aria-hidden="true">🚀</span><div><i>Unlocked</i><b>Founder</b><p>Created and launched VATSAL.LOL, an independent browser gaming platform.</p></div></li>
+      </ul>
+
+      <div class="acc pe">
+        <div class="acc__item is-open">
+          <button type="button" class="acc__btn" aria-expanded="true"><span>Experience</span><i aria-hidden="true"></i></button>
+          <div class="acc__panel"><div class="acc__inner">
+            <div class="entry"><h3>Customer Support Specialist — Shopcircle Apps</h3><p class="meta">Shopify Partner · April 2023 – Present</p><p>Chat and email support for Shopify merchants across time zones. Troubleshoot application, billing, setup and feature issues. Investigate bugs and write detailed developer escalation reports. Collaborate with engineering and product to improve the customer experience. Assist with frontend tasks, testing, bug validation and UI improvements.</p></div>
+            <div class="entry"><h3>Creator — VATSAL.LOL</h3><p class="meta">Independent platform · 2025 – Present</p><p>Designed and built browser games with HTML, CSS and JavaScript. Responsive interfaces for desktop and mobile. Game logic, animations, scoring systems and gameplay. Handle deployment, maintenance and continuous improvement.</p></div>
+            <div class="entry"><h3>Accounting &amp; Data Management Roles</h3><p class="meta">Multiple organizations · 2018 – 2023</p><p>Accounting, data management, reporting and operational support — the attention to detail and documentation discipline that carries into product work today.</p></div>
+          </div></div>
+        </div>
+        <div class="acc__item">
+          <button type="button" class="acc__btn" aria-expanded="false"><span>Education</span><i aria-hidden="true"></i></button>
+          <div class="acc__panel"><div class="acc__inner">
+            <div class="entry"><h3>Bachelor of Information Technology</h3><p class="meta">Vadodara Institute of Engineering · Completed first year</p></div>
+            <div class="entry"><h3>HSC &amp; SSC</h3><p class="meta">Swami Narayan Gurukul, Valsad</p></div>
+          </div></div>
+        </div>
+        <div class="acc__item">
+          <button type="button" class="acc__btn" aria-expanded="false"><span>Certifications</span><i aria-hidden="true"></i></button>
+          <div class="acc__panel"><div class="acc__inner">
+            <div class="entry"><p>Basic Computer Language — IANT · C &amp; C++ · HTML · Tally</p></div>
+          </div></div>
         </div>
       </div>
+
+      <h3 class="r-sub">Core capabilities</h3>
+      <div class="skillgrid">
+        <div class="skillcard glass"><h4>Customer support</h4><p>Chat support, email support, customer success, technical escalation, troubleshooting, upselling &amp; cross-selling.</p></div>
+        <div class="skillcard glass"><h4>Technical</h4><p>HTML, CSS, JavaScript, frontend development, QA testing, bug reproduction, technical documentation.</p></div>
+        <div class="skillcard glass"><h4>SaaS &amp; product</h4><p>Shopify ecosystem, app support, product feedback, user-experience thinking, workflow analysis.</p></div>
+        <div class="skillcard glass"><h4>Soft skills</h4><p>Communication, problem solving, adaptability, attention to detail, team collaboration, remote work.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===================== PHILOSOPHY ===================== -->
-<section class="section section--philosophy" id="philosophy">
-  <div class="philosophy reveal" data-reveal="up">
-    <p class="philosophy__line">I learn by building.</p>
-    <p class="philosophy__line">I improve by shipping.</p>
-    <p class="philosophy__line">I grow through curiosity.</p>
-  </div>
-</section>
-
+  <!-- ============ 7. CONTACT ============ -->
+  <section class="stage stage--contact" id="contact">
+    <div class="wrap contact">
+      <div class="philosophy"><p>I learn by building.</p><p>I improve by shipping.</p><p>I grow through curiosity.</p></div>
+      <p class="eyebrow">Connect</p>
+      <h2>Find the next build.</h2>
+      <div class="connect pe">
+        <a href="mailto:vatsalpbhavsar@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+        <a href="https://www.youtube.com/@orbitvatsal" target="_blank" rel="noopener" aria-label="YouTube — ORBIT"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.52 3.5 12 3.5 12 3.5s-7.52 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.48 20.5 12 20.5 12 20.5s7.52 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg></a>
+        <a href="https://www.instagram.com/vatsal.lol/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://t.me/freehdbackup" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.89 8.2-2.03 9.56c-.15.67-.54.84-1.09.52l-3-2.21-1.45 1.39c-.16.16-.3.3-.61.3l.21-3.04 5.51-4.98c.24-.21-.05-.33-.37-.12L7.4 14.6l-2.93-.91c-.64-.2-.65-.64.13-.95l11.45-4.41c.53-.2 1 .12.84.87z"/></svg></a>
+      </div>
+      <p class="foot"><a href="https://vatsal.lol" class="pe">VATSAL.LOL</a> · © 2026 Vatsal Bhavsar. Built by hand.</p>
+    </div>
+  </section>
 </main>
 
-<!-- ===================== FOOTER / CONNECT ===================== -->
-<footer class="footer" id="contact">
-  <div class="footer__inner reveal" data-reveal="up">
-    <p class="eyebrow">Connect</p>
-    <h2>Find the next build.</h2>
-
-    <div class="connect-icons">
-      <!-- Email -->
-      <a href="mailto:vatsalpbhavsar@gmail.com" class="connect-btn" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-        </svg>
-      </a>
-      <!-- YouTube -->
-      <a href="https://youtube.com/@ytgamingbolly" target="_blank" rel="noopener" class="connect-btn" aria-label="YouTube">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.52 3.5 12 3.5 12 3.5s-7.52 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.48 20.5 12 20.5 12 20.5s7.52 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/>
-        </svg>
-      </a>
-      <!-- Instagram -->
-      <a href="https://www.instagram.com/whosvatsal" target="_blank" rel="noopener" class="connect-btn" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-        </svg>
-      </a>
-      <!-- Telegram -->
-      <a href="https://t.me/freehdbackup" target="_blank" rel="noopener" class="connect-btn" aria-label="Telegram">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.89 8.2-2.03 9.56c-.15.67-.54.84-1.09.52l-3-2.21-1.45 1.39c-.16.16-.3.3-.61.3l.21-3.04 5.51-4.98c.24-.21-.05-.33-.37-.12L7.4 14.6l-2.93-.91c-.64-.2-.65-.64.13-.95l11.45-4.41c.53-.2 1 .12.84.87z"/>
-        </svg>
-      </a>
+<!-- DEMO MODAL (playable mini-demos + live game frames) -->
+<div class="modal" id="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__win glass">
+    <div class="modal__bar">
+      <div class="modal__title"><span class="dot"></span><h3 id="modalTitle">Game</h3><span class="pillmini" id="modalTag"></span></div>
+      <div class="modal__actions">
+        <a id="modalOpen" class="btn btn--sm" href="https://vatsal.lol" target="_blank" rel="noopener">Play full game ↗</a>
+        <button type="button" class="btn btn--gold btn--sm" id="modalClose" data-close>✕ Close</button>
+      </div>
     </div>
-
-    <div class="footer__bottom">
-      <a href="https://vatsal.lol" class="footer__home">VATSAL.LOL</a>
-      <p class="footer__copy">© 2026 Vatsal Bhavsar. Built by hand.</p>
-    </div>
+    <div class="modal__body" id="modalBody"></div>
   </div>
-</footer>
+</div>
 
-<script src="script.js"></script>
+
+<!-- Classic scripts only: works from file:// and on any static host. No CDN, no ES modules. -->
+<script src="vendor/three.min.js"></script>
+<script src="vendor/matter.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/demos.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/dial.js"></script>
+<script src="js/circuit.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
