@@ -358,3 +358,39 @@ html.modal-open { overflow: hidden; }
 .circuit { position: relative; width: 100%; max-width: 980px; margin: 6px 0 4px; padding: 14px 14px 10px; border-radius: 20px; border: 1px solid var(--glass-line); background: var(--glass); backdrop-filter: blur(8px); }
 .circuit canvas { display: block; width: 100%; }
 .circuit__cap { margin-top: 8px; font: 700 .68rem/1.5 var(--mono); letter-spacing: .03em; color: var(--muted); } .circuit__cap em { color: var(--accent); font-style: normal; }
+
+/* ---------- phones: 01 Portal mobile design (desktop is untouched — everything below is inside a max-width query) ---------- */
+@media (max-width: 1020px) {
+  html.at-portal .hud__now, html.at-portal .menu__link.is-active { background: linear-gradient(100deg, #4FB28E, #6A9FD0 30%, #9C8BD0 55%, #CC7F9C 78%, #D7A263); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 92px; gap: 12px; }
+  .stage--hero .tag { font-size: .58rem; letter-spacing: .16em; gap: 6px; }
+  .stage--hero .role { font-size: .96rem; line-height: 1.35; }
+  .stage--hero .sub { font-size: .7rem; }
+  .stage--hero .cta { flex-wrap: nowrap; gap: 8px; margin-top: 4px; }
+  .stage--hero .cta .btn { flex: 1 1 0; padding: 13px 8px; font-size: .64rem; letter-spacing: .08em; white-space: nowrap; }
+  .about { gap: 10px; padding: 44px var(--pad) 3.5vh; }
+  .about .eyebrow { font-size: .62rem; }
+  .about h2 { font-size: clamp(1.3rem, 6.2vw, 1.8rem); line-height: 1.12; }
+  .about .lede { font-size: .88rem; line-height: 1.5; }
+  .stat { padding: 10px 12px; }
+  .stat b { font-size: 1.45rem; }
+  .stat span { margin-top: 5px; font-size: .56rem; letter-spacing: .1em; }
+}
+@media (max-width: 640px) and (max-height: 700px) { .stage--hero .sub { display: none; } }
+/* phones held sideways: keep the desktop side-by-side arrangement (portal left, text right) instead of the stacked one */
+@media (max-height: 520px) and (max-width: 950px) and (orientation: landscape) {
+  .hero { max-width: min(560px, 54vw); justify-content: center; padding-top: 64px; gap: 10px; }
+  .hero h1 { font-size: clamp(1.3rem, 3.4vw, 2rem); }
+  .stage--hero { min-height: 0; }
+  .stage--hero .tag, .stage--hero .sub { display: none; }
+  .stage--hero .role { font-size: .9rem; }
+  .stage--hero .cta { flex-wrap: nowrap; margin-top: 2px; }
+  .stage--hero .cta .btn { padding: 10px 14px; font-size: .64rem; white-space: nowrap; }
+  .about { width: min(430px, 47vw); align-self: center; margin-left: auto; padding: 56px var(--pad) 0 0; background: none; gap: 8px; }
+  .about h2 { font-size: clamp(1.1rem, 3vw, 1.5rem); }
+  .about .lede { font-size: .74rem; line-height: 1.45; }
+  .about .eyebrow { font-size: .56rem; }
+  .stat { padding: 7px 10px; } .stat b { font-size: 1.15rem; } .stat span { margin-top: 3px; font-size: .5rem; }
+}

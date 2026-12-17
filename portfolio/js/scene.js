@@ -152,6 +152,7 @@
     const scTex = new T.CanvasTexture(scCv); scTex.colorSpace = T.SRGBColorSpace; scTex.minFilter = T.LinearFilter; scTex.generateMipmaps = false;
     const scMat = new T.MeshBasicMaterial({ map: scTex, transparent: true, depthWrite: false, toneMapped: false, fog: false });
     const scMesh = new T.Mesh(new T.PlaneGeometry(SW, SH), scMat); scMesh.position.set(0, MY, 0.12); scMesh.renderOrder = 2; portal.add(scMesh);
+    let compact = false;   // phone layout of the PC screen (set from setLayout; desktop never sets it)
     const SCREEN_LINES = [['user', 'VATSAL BHAVSAR'], ['role', 'Customer Support Specialist'], ['also', 'Frontend Development'], ['made', 'VATSAL.LOL · 40+ browser games']];
     const MONO = '700 27px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
     function drawScreen(now, open) {
@@ -161,10 +162,32 @@
       // window bar
       g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(0, 0, W, 46);
       [0, 1, 2].forEach((i) => { g.fillStyle = i === 0 ? accCss : 'rgba(255,255,255,.22)'; g.beginPath(); g.arc(30 + i * 26, 23, 7, 0, 6.2832); g.fill(); });
-      g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '700 19px "JetBrains Mono", ui-monospace, Consolas, monospace'; g.fillStyle = 'rgba(236,232,225,.55)'; g.fillText('vatsal.exe  —  portal.sys', 120, 24);
+      g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '700 ' + (compact ? 25 : 19) + 'px "JetBrains Mono", ui-monospace, Consolas, monospace'; g.fillStyle = 'rgba(236,232,225,.55)'; g.fillText('vatsal.exe  —  portal.sys', 120, 24);
       g.textAlign = 'right'; g.fillStyle = palHex(0); g.fillText('● ONLINE', W - 28, 24);
       const hgrad = (x0, x1) => { const lg = g.createLinearGradient(x0, 0, x1, 0); for (let k = 0; k < 5; k++) lg.addColorStop(k / 4, palHex(k / 5)); return lg; };
       [3, 4, 0].forEach((u, i) => { g.fillStyle = palHex(u / 5); g.beginPath(); g.arc(30 + i * 26, 23, 7, 0, 6.2832); g.fill(); });
+      if (compact) {
+        // phone layout: two-line name, three big lines, short prompt — readable at ~330px wide
+        const X0 = 44;
+        g.textAlign = 'left'; g.font = '800 112px Oxanium, "JetBrains Mono", sans-serif'; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 8; g.fillStyle = hgrad(X0, 640);
+        g.fillText('VATSAL', X0, 118); g.fillText('BHAVSAR', X0, 228); g.shadowBlur = 0;
+        g.fillStyle = hgrad(X0, 320); g.fillRect(X0 + 2, 292, 272, 5);
+        let budget = Math.floor(t0 * 46), caret = null; g.font = '700 44px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
+        const pct = Math.round(open * 100), dimC = 'rgba(236,232,225,.42)';
+        const lines = [['role', 'Customer Support Specialist', 0.2], ['made', 'VATSAL.LOL · 40+ games', 0.8], ['gate', pct < 2 ? 'sealed — scroll to open' : 'opening  ' + pct + '%', 0]];
+        lines.forEach(([k, v, hu], i) => {
+          const y = 348 + i * 60; let cx = X0, any = false;
+          [['> ', dimC], [k, palHex(hu)], [': ', dimC], [v, i === 2 ? palHex(0) : '#ECE8E1']].forEach(([txt, col]) => {
+            const n = Math.max(0, Math.min(txt.length, budget)); budget -= txt.length;
+            if (n > 0) { const part = txt.slice(0, n); g.fillStyle = col; g.fillText(part, cx, y); cx += g.measureText(part).width; any = true; }
+          });
+          if (any) caret = [cx + 6, y];
+        });
+        if (caret && Math.floor(now * 2) % 2 === 0) { g.fillStyle = palHex(0.6); g.fillRect(caret[0], caret[1] - 21, 15, 38); }
+        g.textAlign = 'center'; g.font = '800 27px "JetBrains Mono", ui-monospace, Consolas, monospace';
+        g.globalAlpha = 0.6 + 0.4 * Math.sin(now * 3); g.fillStyle = hgrad(250, 774); g.fillText('▼  SCROLL TO OPEN  ▼', W / 2, H - 62); g.globalAlpha = 1;
+        g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(W / 2 - 220, H - 34, 440, 6); g.fillStyle = hgrad(W / 2 - 220, W / 2 + 220); g.fillRect(W / 2 - 220, H - 34, 440 * open, 6);
+      } else {
       // name — gradient fill, no neon glow
       g.textAlign = 'left'; g.font = '800 82px Oxanium, "JetBrains Mono", sans-serif'; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 8; g.fillStyle = hgrad(56, 640); g.fillText('VATSAL BHAVSAR', 56, 128); g.shadowBlur = 0;
       g.fillStyle = hgrad(58, 330); g.fillRect(58, 178, 272, 4);
@@ -187,6 +210,7 @@
       g.textAlign = 'center'; g.font = '800 24px "JetBrains Mono", ui-monospace, Consolas, monospace';
       g.globalAlpha = 0.6 + 0.4 * Math.sin(now * 3); g.fillStyle = hgrad(300, 724); g.fillText('▼  SCROLL TO OPEN THE PORTAL  ▼', W / 2, H - 70); g.globalAlpha = 1;
       g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(W / 2 - 200, H - 38, 400, 5); g.fillStyle = hgrad(W / 2 - 200, W / 2 + 200); g.fillRect(W / 2 - 200, H - 38, 400 * open, 5);
+      }
       // scanlines + vignette
       g.fillStyle = 'rgba(0,0,0,.2)'; for (let y = 0; y < H; y += 4) g.fillRect(0, y, W, 1.5);
       const vg = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.62); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
@@ -332,10 +356,20 @@
       const gz = -15 + dist;
       const K = (y, pos, look, doors, dim, linear) => ({ y, pos, look, doors, dim, linear: !!linear });
       // Each pinned (sticky) section HOLDS its pose from its top to its bottom, then eases to the next.
-      const about = [wide ? [2.2, 0.5, 8.5] : [0, -0.2, 13], wide ? [2.2, 0.4, -6] : [0, -3.6, -6]];
+      compact = !wide; sign.visible = wide;   // phones: compact PC screen, no wall sign (it collides with the hero text)
+      let about;
+      if (wide) about = [[2.2, 0.5, 8.5], [2.2, 0.4, -6]];
+      else {
+        // phones: park the portal in the top band (under the nav) so the About text never covers it, whatever the screen height
+        const Hh = L.height, zc = 13 + MathUtils.clamp((800 - Hh) / 150, 0, 1) * 2.5, d = zc - 0.3;
+        const portalPx = Hh * 3.34 / (2 * tanH * d);
+        const f = MathUtils.clamp((84 + portalPx / 2 + 8) / Hh, 0.18, 0.4);
+        const pitch = Math.atan((1 - 2 * f) * tanH) - Math.atan(0.9 / d);   // tilt so the portal centre sits at f * height
+        about = [[0, -0.2, zc], [0, -0.2 - (zc + 6) * Math.tan(pitch), -6]];
+      }
       const skills = [[0, 5.6, -1.5], [0, 0.2, -16]];
       keys = [
-        K(0, wide ? [-3.2, 1.1, 10.2] : [0, 4.0, 14], wide ? [-3.2, 1.0, 0] : [0, 3.8, 0], 0, 0),
+        K(0, wide ? [-3.2, 1.1, 10.2] : [0, 2.5, 12.4], wide ? [-3.2, 1.0, 0] : [0, 2.7, 0], 0, 0),
         K(L.aboutTop, about[0], about[1], 1, 0.05),
         K(L.aboutBottom, about[0], about[1], 1, 0.05),
         K(L.journeyTop, [0, 0.3, -2.8], [0, 0.1, -14], 1, 0.18),
